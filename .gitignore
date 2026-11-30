@@ -1,0 +1,24 @@
+# Build files
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+
+# IDE files
+.vscode/
+.idea/
+
+# Runtime files
+*.log
+*.pid
+
+# AI model files
+*.onnx
+*.engine
+*.pth
+
+# Sensitive configuration
+.env
+*.pem
+*.key
