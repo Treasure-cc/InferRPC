@@ -19,5 +19,24 @@ target_compile_options(infer_rpc PRIVATE
     -Wpedantic
 )
 
+add_library(infer_rpc_net src/net/tcp_socket.cpp)
+target_include_directories(infer_rpc_net PUBLIC ${PROJECT_SOURCE_DIR}/include)
+target_compile_options(infer_rpc_net PRIVATE -Wall -Wextra -Wpedantic)
+
+add_executable(tcp_echo_server examples/tcp_echo_server.cpp)
+target_link_libraries(tcp_echo_server PRIVATE infer_rpc_net)
+
+add_executable(tcp_echo_client examples/tcp_echo_client.cpp)
+target_link_libraries(tcp_echo_client PRIVATE infer_rpc_net)
+
 enable_testing()
 add_test(NAME startup_test COMMAND infer_rpc)
+
+add_executable(unique_fd_test tests/unique_fd_test.cpp)
+target_link_libraries(unique_fd_test PRIVATE infer_rpc_net)
+add_test(NAME unique_fd_test COMMAND unique_fd_test)
+
+add_executable(tcp_socket_test tests/tcp_socket_test.cpp)
+target_link_libraries(tcp_socket_test PRIVATE infer_rpc_net)
+add_test(NAME tcp_socket_test COMMAND tcp_socket_test)
+set_tests_properties(tcp_socket_test PROPERTIES TIMEOUT 10)
