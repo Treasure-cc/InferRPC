@@ -17,7 +17,7 @@ InferRPC 是一个基于 C++17 和 Linux 的
 - Linux
 - CMake
 - Linux TCP sockets
-- Epoll (Planned)
+- Linux Epoll readiness polling
 - Reactor (Planned)
 - Protobuf (Planned)
 - ONNX Runtime / TensorRT (Planned)
@@ -27,6 +27,8 @@ InferRPC 是一个基于 C++17 和 Linux 的
 - [x] Stage 00: Basic CMake project
 - [x] Stage 01: TCP Socket
 - [ ] Stage 02: Epoll Event Loop
+  - [x] Epoll descriptor registration and readiness polling
+  - [ ] Event loop and callback dispatch
 - [ ] Stage 03: Multi-Reactor
 - [ ] Stage 04: Thread Pool and Buffer
 - [ ] Stage 05: Protobuf RPC

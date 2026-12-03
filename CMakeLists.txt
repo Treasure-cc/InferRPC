@@ -19,7 +19,10 @@ target_compile_options(infer_rpc PRIVATE
     -Wpedantic
 )
 
-add_library(infer_rpc_net src/net/tcp_socket.cpp)
+add_library(infer_rpc_net
+    src/net/epoll_poller.cpp
+    src/net/tcp_socket.cpp
+)
 target_include_directories(infer_rpc_net PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_compile_options(infer_rpc_net PRIVATE -Wall -Wextra -Wpedantic)
 
@@ -40,3 +43,8 @@ add_executable(tcp_socket_test tests/tcp_socket_test.cpp)
 target_link_libraries(tcp_socket_test PRIVATE infer_rpc_net)
 add_test(NAME tcp_socket_test COMMAND tcp_socket_test)
 set_tests_properties(tcp_socket_test PROPERTIES TIMEOUT 10)
+
+add_executable(epoll_poller_test tests/epoll_poller_test.cpp)
+target_link_libraries(epoll_poller_test PRIVATE infer_rpc_net)
+add_test(NAME epoll_poller_test COMMAND epoll_poller_test)
+set_tests_properties(epoll_poller_test PROPERTIES TIMEOUT 10)
